@@ -2,23 +2,30 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Virtual environments
 venv/
 .venv/
 env/
+.env
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/
 
 # Temp scripts (Ghost Terminal artifacts)
 temp_ghost_script*
 ghost_script_*
+scripts/*
+!scripts/.gitkeep
 
-# OS specific
+# IDE / OS specific
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
-
-# Project specific
-scripts/
-utils/
-config.py
 New Text Document.txt
-PROJECT_STRUCTURE.txt

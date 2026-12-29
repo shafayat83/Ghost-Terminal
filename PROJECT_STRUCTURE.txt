@@ -1,16 +1,28 @@
-GHOST TERMINAL - PROJECT STRUCTURE
-===================================
+GHOST TERMINAL v2.0 - PROJECT STRUCTURE
+========================================
 
-Ghost Terminal/
-│
-├── ghost.py                    # Main orchestrator (Listener + Translator + Executor + Cleaner)
-├── requirements.txt            # Python dependencies
-├── config.py                   # Configuration settings (Ollama endpoint, models, safety settings)
-├── utils/
-│   ├── __init__.py
-│   ├── environment.py          # OS detection (Windows/WSL) and path handling
-│   ├── sanitizer.py            # Code sanitization (strip markdown, validate)
-│   └── safety.py               # Safety checks and confirmation prompts
-├── scripts/                    # Temporary generated scripts stored here during execution
-│   └── .gitkeep
-└── README.md                   # Usage documentation
+Ghost-Terminal/
+|
+|-- ghost.py                    # Main orchestrator + CLI (Listener, Translator, Safety, Executor, Cleaner)
+|-- config.py                   # Configuration settings + env-var overrides
+|-- requirements.txt            # Python dependencies
+|-- utils/
+|   |-- __init__.py
+|   |-- environment.py          # OS/WSL detection, path conversion, execution commands
+|   |-- sanitizer.py            # Code sanitization (strip markdown, validate, detect type)
+|   `-- safety.py               # Risk analysis, safety checks, confirmation prompts
+|-- tests/
+|   |-- __init__.py
+|   |-- test_ghost.py
+|   |-- test_environment.py
+|   |-- test_safety.py
+|   `-- test_sanitizer.py
+|-- scripts/                    # Helper directory for temporary scripts (gitignored except .gitkeep)
+|   `-- .gitkeep
+|-- .github/
+|   `-- workflows/
+|       `-- ci.yml              # CI: run unit tests on Linux and Windows
+|-- .gitignore
+|-- LICENSE
+|-- README.md
+`-- PROJECT_STRUCTURE.txt
